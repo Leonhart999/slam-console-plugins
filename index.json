@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "SLAM & AutoNav console plugins",
-  "updated": "2026-11-28",
+  "updated": "2026-12-02",
   "plugins": [
     {
       "id": "ai_assistant",
@@ -218,26 +218,49 @@
       "published": "2026-11-22"
     },
     {
+      "id": "multi_floor_nav",
+      "version": "0.4.0",
+      "api": 1,
+      "name": {
+        "zh": "多楼层导航",
+        "en": "Multi-floor navigation"
+      },
+      "description": {
+        "zh": "标定楼层和交接点，通过人工转运或 Open-RMF 电梯完成跨层导航。",
+        "en": "Navigate between calibrated floors with manual transfers or an Open-RMF lift."
+      },
+      "author": "Leonhart999",
+      "license": "MIT",
+      "homepage": "https://github.com/Leonhart999/slam-console-plugins/releases/tag/console-multi_floor_nav-v0.4.0",
+      "source": "https://github.com/Leonhart999/slam-console-plugins/releases/tag/console-multi_floor_nav-v0.4.0",
+      "upstream": "",
+      "requirements": [],
+      "url": "https://github.com/Leonhart999/slam-console-plugins/releases/download/console-multi_floor_nav-v0.4.0/multi_floor_nav-0.4.0.zip",
+      "sha256": "90e16ed1d5dde2818e4a326a017c58d9cc4dc6b5793f2f500fa020ac20ff9b8f",
+      "size": 91545,
+      "published": "2026-12-02"
+    },
+    {
       "id": "remote_control",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "api": 1,
       "name": {
         "zh": "远程控制",
         "en": "Remote control"
       },
       "description": {
-        "zh": "在运行控制台的这台 Windows 电脑上安装并管理 Remote Control（P2P 远程桌面，Apache-2.0），让手机 App 或其他 Windows 电脑远程控制这台电脑：一键下载安装、打开窗口、安装后台服务、生成连接码和二维码、查看设备、修改设置。需要控制台运行在 Windows 10/11 的 WSL 里。",
-        "en": "Installs and manages Remote Control (P2P remote desktop, Apache-2.0) on the Windows PC this console runs on, so a phone app or another Windows PC can control this computer: download and install, open its window, install the background service, generate connection codes with a QR code, list devices and change settings. Needs the console in WSL on Windows 10/11."
+        "zh": "在运行控制台的这台 Windows 电脑上安装 Remote Control（P2P 远程桌面，Apache-2.0），并把它的窗口原样搬进控制台：设备列表、连接码、控制、终端、记住与删除设备、网络检测和一键修复、自建中转、后台服务、AI Skills、更新，布局、文案和功能与程序自己的窗口一致。需要控制台运行在 Windows 10/11 的 WSL 里。",
+        "en": "Installs Remote Control (P2P remote desktop, Apache-2.0) on the Windows PC this console runs on and brings its window into the console as it is: device list, connection codes, control, terminal, remembering and removing devices, network check with one-click fixes, private relays, background service, AI skills and updates, with the same layout, texts and functions as the program's own window. Needs the console in WSL on Windows 10/11."
       },
       "author": "Leonhart999",
       "license": "Apache-2.0",
-      "homepage": "https://github.com/Leonhart999/remote-control/tree/main/robot_console_plugin/remote_control",
-      "source": "https://github.com/Leonhart999/remote-control/tree/HEAD/robot_console_plugin/remote_control",
+      "homepage": "https://github.com/Leonhart999/remote-control-ios/tree/main/robot_console_plugin/remote_control",
+      "source": "https://github.com/Leonhart999/remote-control-ios/tree/HEAD/robot_console_plugin/remote_control",
       "upstream": "https://github.com/Peteroooooooo/remote-control",
       "requirements": [],
-      "url": "https://github.com/Leonhart999/remote-control/releases/download/console-remote_control-v0.2.1/remote_control-0.2.1.zip",
-      "sha256": "9d7e3362b0e677e10af8a0d7e571861d8749ae46d93a9e8ea61b5d35ab4a4f67",
-      "size": 108914,
+      "url": "https://github.com/Leonhart999/remote-control-ios/releases/download/console-remote_control-v0.3.0/remote_control-0.3.0.zip",
+      "sha256": "9ef22ccf52c7c10c2383551f8f328457877e5df5b802a3966c9d3ce43ff48d9a",
+      "size": 175012,
       "published": "2026-11-28"
     }
   ]
