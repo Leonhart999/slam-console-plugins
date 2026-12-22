@@ -9,7 +9,7 @@
 | 插件 ID | `eye_care_ui` |
 | 当前版本 | `0.1.0`（市场发布日期：`2026-11-25`） |
 | 插件接口版本 | `api: 1` |
-| 分发方式 | 插件市场（`index.json`） |
+| 分发方式 | 插件市场（`bundled-eye_care_ui-v0.1.0`） |
 | 许可证 | `MIT` |
 | 源码仓库 | [Leonhart999/slam-autonav-console (`robot_console/plugins/eye_care_ui`)](https://github.com/Leonhart999/slam-autonav-console/tree/main/robot_console/plugins/eye_care_ui) |
 | 上游项目 | 无（由 Leonhart999 为 SLAM & AutoNav Console 原创开发） |

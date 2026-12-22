@@ -30,7 +30,7 @@
 
 ## 实测效果
 
-[../../docs/images/plugin_ground_seg.png]
+![地面分割实测效果](../../docs/images/plugin_ground_seg.png)
 
 ## 核心功能
 
@@ -104,7 +104,7 @@
 
 | 参数名 | 类型 | 默认值 | 校验规则 | 说明 |
 | --- | --- | --- | --- | --- |
-| `name` | string | `<原地图名>_ground` | `^[A-Za-z0-9_-]{1,64}$` | 另存为新版本地图的名称 |
+| `name` | string | `<原地图名前56字符>_ground` | `^[A-Za-z0-9_-]{1,64}$` | 另存为新版本地图的名称 |
 
 ## 输入、输出与接口
 
@@ -137,14 +137,19 @@
 | `GET /api/ext/ground_seg/maps` | 列出同时包含点云与 2D 栅格的文件夹地图及其 `has_scans`、`has_trajectory` 状态 |
 | `POST /api/ext/ground_seg/run` | 提交地面分割后台任务，请求体 `{map, source, params}` |
 | `POST /api/ext/ground_seg/jobs/{jid}/save` | 将已完成任务的 `grid.bin` 另存为新版本地图，请求体 `{name}` |
-| `GET /api/ext/ground_seg/jobs` | 通用任务列表路由（控制台插件框架提供） |
+| `GET /api/ext/ground_seg/jobs` | 列出后台任务（控制台插件框架提供） |
+| `GET /api/ext/ground_seg/jobs/{jid}` | 查询单个任务状态与结果（控制台插件框架提供） |
+| `POST /api/ext/ground_seg/jobs/{jid}/cancel` | 取消运行中的任务（控制台插件框架提供） |
+| `DELETE /api/ext/ground_seg/jobs/{jid}` | 删除任务记录（控制台插件框架提供） |
+| `GET /api/ext/ground_seg/jobs/{jid}/log` | 查看任务运行日志（控制台插件框架提供） |
 | `GET /api/ext/ground_seg/jobs/{id}/files/{filename}` | 下载任务目录内的预览图、点云或 `result.json`（控制台插件框架提供） |
+| `POST /api/plugins/ground_seg/python/install` | 安装插件独立 Python 虚拟环境依赖 |
 
 ## 局限与注意事项
 
 - 2D 栅格总像元数上限为 `25,000,000`，超出时返回 `grid_too_large`。
 - PCD 读取仅支持 `DATA ascii` 与 `DATA binary`，不支持 `binary_compressed`。
 - Patchwork++ 固定关闭反射噪声滤波（`enable_RNR = False`），以避免不同激光雷达强度标定差异导致误滤。
-- `scans` 模式下扫描与轨迹时间戳匹配容差固定为 `max_dt = 0.005 s`，单帧有效点数少于 `100` 时跳过；若最终未识别出任何地面点，任务失败并返回 `no_ground`。
+- `scans` 模式下扫描与轨迹时间戳匹配容差固定为 `max_dt = 0.005 s`；`scans` 模式单帧或 `map` 模式单个局部圆盘的有效点数少于 `100` 时均会跳过；若最终未识别出任何地面点，任务失败并返回 `no_ground`。
 - 既无原始扫描又无建图轨迹的地图无法运行分割。
 - 派生新版本地图名称仅允许 1–64 位字母、数字、下划线和连字符（`^[A-Za-z0-9_-]{1,64}$`）。

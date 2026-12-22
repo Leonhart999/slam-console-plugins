@@ -24,7 +24,7 @@
 
 ## 实测效果
 
-[../../docs/images/plugin_dynamic_removal.png]
+![动态物体去除实测效果](../../docs/images/plugin_dynamic_removal.png)
 
 ## 核心功能
 

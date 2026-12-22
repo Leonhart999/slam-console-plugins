@@ -14,8 +14,10 @@
 
 本仓库维护控制台「插件 → 插件市场」读取的 [`index.json`](index.json) 索引、各插件的详细文档以及索引校验工具。索引同时收录两类插件：
 
-- **内置 + 市场（Bundled + Market）**：随控制台主仓库一并分发的 5 个插件，同时以 `bundled-<id>-v<version>` Release 附件上架到本仓库，方便在同一目录中浏览并在不重装控制台的情况下独立更新。
-- **市场（Market）**：在各自独立仓库维护、通过 `console-<id>-v<version>` Release 附件分发的外部插件。
+- **内置 + 市场（Bundled + Market）**：在控制台 v0.7.0 中，仅 `ai_assistant`（以及未上架市场的示例插件 `hello_console`）列入 `BUNDLED_PLUGIN_IDS` 随控制台本体内置分发；`ai_assistant` 同时以 `bundled-ai_assistant-v<version>` Release 附件上架到本仓库，支持在不重装控制台的情况下独立更新。
+- **市场（Market）**：需通过插件市场安装的插件，包括两类来源——源码位于控制台主仓库 `robot_console/plugins/`、通过本仓库 `bundled-<id>-v<version>` Release 附件分发的 4 个插件（`bag_convert`、`dynamic_removal`、`eye_care_ui`、`ground_seg`），以及在各自独立仓库维护、通过 `console-<id>-v<version>` Release 附件分发的外部插件。
+
+![控制台插件市场界面](docs/images/plugins_market.png)
 
 ## 插件目录
 
@@ -31,10 +33,10 @@
 | 插件 | 版本 | 分发方式 | 上游 / 许可证 | 简介 | 文档 |
 |---|---|---|---|---|---|
 | `ai_assistant` AI 助手 | `0.6.0` | 内置 + 市场 | 原创 / MIT（可选内置 CLIProxyAPI v8.1.2） | 页头浮动聊天面板，接入自配 OpenAI/Anthropic 模型服务或内置 CPA OAuth 账号，支持 14 个只读工具、4 个受控运行工具、历史检索与用量统计。 | [详细文档](plugins/ai_assistant/README.md) |
-| `bag_convert` 数据包转换 | `0.1.0` | 内置 + 市场 | [ternaris/rosbags](https://gitlab.com/ternaris/rosbags) (Apache-2.0) / MIT | 将 ROS1 `.bag`（含 Livox `CustomMsg`）转换为 ROS2 sqlite3 或 MCAP 数据包，直接输出到控制台回放页。 | [详细文档](plugins/bag_convert/README.md) |
-| `dynamic_removal` 动态物体去除 | `0.1.0` | 内置 + 市场 | [KTH-RPL/dufomap](https://github.com/KTH-RPL/dufomap) (BSD-3) / MIT | 基于 DUFOMap 利用建图原始扫描剔除行人、车辆等移动物体残影，并另存为清理后的派生地图版本。 | [详细文档](plugins/dynamic_removal/README.md) |
-| `eye_care_ui` 护眼防蓝光 UI | `0.1.0` | 内置 + 市场 | 原创 / MIT | 为控制台新增暖琥珀低蓝光主题与可调全屏光学滤镜层，支持 5 档暖度基底、滤光强度与对比度柔化。 | [详细文档](plugins/eye_care_ui/README.md) |
-| `ground_seg` 地面分割 | `0.1.0` | 内置 + 市场 | [url-kaist/patchwork-plusplus](https://github.com/url-kaist/patchwork-plusplus) (BSD-2) / MIT | 使用 Patchwork++ 分割地面与非地面点云，并按相对当地地面高度重建 2D 占据栅格，适合坡道与不平地面。 | [详细文档](plugins/ground_seg/README.md) |
+| `bag_convert` 数据包转换 | `0.1.0` | 市场 | [ternaris/rosbags](https://gitlab.com/ternaris/rosbags) (Apache-2.0) / MIT | 将 ROS1 `.bag`（含 Livox `CustomMsg`）转换为 ROS2 sqlite3 或 MCAP 数据包，直接输出到控制台回放页。 | [详细文档](plugins/bag_convert/README.md) |
+| `dynamic_removal` 动态物体去除 | `0.1.0` | 市场 | [KTH-RPL/dufomap](https://github.com/KTH-RPL/dufomap) (BSD-3) / MIT | 基于 DUFOMap 利用建图原始扫描剔除行人、车辆等移动物体残影，并另存为清理后的派生地图版本。 | [详细文档](plugins/dynamic_removal/README.md) |
+| `eye_care_ui` 护眼防蓝光 UI | `0.1.0` | 市场 | 原创 / MIT | 为控制台新增暖琥珀低蓝光主题与可调全屏光学滤镜层，支持 5 档暖度基底、滤光强度与对比度柔化。 | [详细文档](plugins/eye_care_ui/README.md) |
+| `ground_seg` 地面分割 | `0.1.0` | 市场 | [url-kaist/patchwork-plusplus](https://github.com/url-kaist/patchwork-plusplus) (BSD-2) / MIT | 使用 Patchwork++ 分割地面与非地面点云，并按相对当地地面高度重建 2D 占据栅格，适合坡道与不平地面。 | [详细文档](plugins/ground_seg/README.md) |
 | `loop_closures` 回环检查 | `0.1.0` | 市场 | [PRBonn/MapClosures](https://github.com/PRBonn/MapClosures) (MIT) / MIT | 在带原始扫描的地图中检测建图重访回环并可选 KISS-ICP 细配准，无真值即可量化里程计平面、高度与航向漂移。 | [详细文档](plugins/loop_closures/README.md) |
 | `map_eval` 地图质量评估 | `0.1.0` | 市场 | [koide3/small_gicp](https://github.com/koide3/small_gicp) (MIT) / MIT | 使用 small_gicp 将估计地图与参考点云配准，计算精度、完整度、准确率、F 值与倒角距离并输出误差俯视图。 | [详细文档](plugins/map_eval/README.md) |
 | `map_merge` 地图拼接配准 | `0.1.0` | 市场 | [MIT-SPARK/KISS-Matcher](https://github.com/MIT-SPARK/KISS-Matcher) (MIT) / MIT | 无需初始位姿用 KISS-Matcher 全局配准两张不同会话 3D 地图并用 small_gicp 精配准，预览重叠后合并派生新版本。 | [详细文档](plugins/map_merge/README.md) |
@@ -111,12 +113,20 @@ slam-console-plugins/
 
 ## 添加或更新插件
 
-1. **在插件仓库打包**：先构建插件前端页面（生成 `ui/plugin.js` 与 `ui/plugin.css`），再执行：
-   ```bash
-   python3 robot_console_plugin/package.py <id>
-   ```
-   生成可复现的 `dist/<id>-<version>.zip` 与 `dist/<id>-<version>.entry.json`。
-2. **发布 GitHub Release**：在插件所在仓库创建标签为 `console-<id>-v<version>` 的 Release，并将 `dist/<id>-<version>.zip` 作为附件上传。
+1. **打包插件**：先构建插件前端页面（生成 `ui/plugin.js` 与 `ui/plugin.css`），再按插件源码位置执行对应打包脚本：
+   - **独立插件仓库**：
+     ```bash
+     python3 robot_console_plugin/package.py <id>
+     ```
+     生成可复现的 `dist/<id>-<version>.zip` 与 `dist/<id>-<version>.entry.json`。
+   - **控制台主仓库内插件**（`slam-autonav-console/robot_console/plugins/`）：在 `robot_console/` 目录下执行
+     ```bash
+     python3 tools/package_shipped_plugins.py [id ...]
+     ```
+     生成 `dist/shipped_plugins/<id>-<version>.zip` 与对应的 `.entry.json`（默认使用 `bundled-` 标签前缀）。
+2. **发布 GitHub Release**：
+   - 独立插件仓库：在插件所在仓库创建标签为 `console-<id>-v<version>` 的 Release，并上传 `dist/<id>-<version>.zip`。
+   - 控制台主仓库内插件：在本仓库（`slam-console-plugins`）创建标签为 `bundled-<id>-v<version>` 的 Release，并上传对应的 `<id>-<version>.zip`。
 3. **更新市场索引**：在本仓库执行校验并写入脚本，提交并推送 `index.json`：
    ```bash
    python3 tools/add_entry.py path/to/<id>-<version>.entry.json --check-url

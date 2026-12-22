@@ -7,9 +7,9 @@
 | 项目 | 说明 |
 |---|---|
 | 插件 ID | `remote_control` |
-| 当前版本 | `1.3.6`（市场 `index.json` 当前发布 `0.3.0`） |
+| 当前版本 | `0.3.0`（2026-11-28，市场 `index.json` 发布包 `remote_control-0.3.0.zip`） |
 | 插件接口版本 | `api: 1` |
-| 分发方式 | 市场插件（Market） |
+| 分发方式 | 插件市场（`index.json` 发布包 `remote_control-0.3.0.zip`，标签 `console-remote_control-v0.3.0`） |
 | 许可证 | `Apache-2.0` |
 | 源码仓库 | [Leonhart999/remote-control-ios (`robot_console_plugin/remote_control`)](https://github.com/Leonhart999/remote-control-ios/tree/main/robot_console_plugin/remote_control) |
 | 上游项目 | [Peteroooooooo/remote-control](https://github.com/Peteroooooooo/remote-control)（`Apache-2.0`） |
@@ -23,32 +23,36 @@
 适用场景包括：
 
 - **远程值守与移动端接入**：通过连接码或二维码将运行控制台的 Windows 电脑与手机、平板或另一台 Windows 电脑配对。
-- **多机协同与排障**：从控制台大厅查看在线设备列表、路由类型与延迟，一键在 Windows 桌面拉起远程控制窗口或远程 PowerShell 终端。
-- **一站式网络与服务维护**：运行 `doctor` 诊断校园网、NAT、代理 TUN/Fake-IP 与防火墙问题，一键修复并管理 Windows 后台服务。
+- **多机协同与排障**：从控制台大厅查看在线设备列表，一键在 Windows 桌面拉起远程控制窗口或远程 PowerShell 终端。
+- **一站式网络与服务维护**：运行 `doctor` 诊断校园网、NAT 与防火墙问题，一键修复并管理 Windows 后台服务。
+
+## 界面预览
+
+![远程控制插件设备列表界面](../../docs/images/plugin_remote_control.png)
 
 ## 核心功能
 
-### 1. 自动查找、验签安装与安全更新
+### 1. 自动查找、验签安装与更新
 - 按顺序自动定位 `remote-control.exe`：`exe_path` 设置 → `install_dir` → `PATH` → 运行中进程。
 - 未安装时通过后台作业拉取上游发布清单 `latest.json`（优先 `cnb.cool` 镜像，回退 GitHub Releases 与 GitHub API），使用纯 Python Ed25519（RFC 8032）验签并校验下载文件 SHA-256（大小上限 `200 MB`），再以硬链接原子落盘防覆盖。
-- 支持检查更新与调用 `remote-control.exe update -y`；更新前自动校验当前无活动控制会话与文件传输。
+- 支持检查更新与调用 `remote-control.exe update -y`。
 
 ### 2. 复刻原生大厅与二维码 / 连接码配对
 - 轮询 `ctl snapshot <window>` 实时同步本机状态与设备列表，按「我的电脑」「信任设备」「临时设备」三组展示；若无节点运行，自动以后台托盘方式（`lobby --hidden`）拉起。
-- 支持签发、复制与吊销 1 小时有效一次性连接码，弹窗渲染 `uqr` SVG 二维码并在被使用或过期后自动关闭。
+- 支持签发、复制与吊销 1 小时有效一次性连接码，并在配对面板（`PairPanel.vue`）内渲染二维码供扫码配对。
 - 支持在输入框或页面任意位置按 `Ctrl+V` 粘贴对端连接码快速发起配对。
 
 ### 3. 设备信任管理、远程桌面与远程终端
 - 支持同意、拒绝、发起或取消记住设备，重命名设备，在「我的电脑（自动同意）」与「信任设备（需询问）」间切换，以及移除设备。
-- 对在线桌面设备（自动排除手机/平板及本机 `host_only` 模式），通过 `dial` 与临时 Ed25519 会话密钥 `proof` 启动 `remote-control.exe view --proof-stdin` 远程桌面会话，实时显示连接阶段、媒体路由（`direct` / `relay` / `public`）与延迟，并支持取消连接中的会话。
+- 对在线桌面设备（自动排除手机/平板及本机 `host_only` 模式），通过 `dial` 与临时 Ed25519 会话密钥 `proof` 启动 `remote-control.exe view --proof-stdin` 远程桌面会话，实时显示连接阶段，并支持取消连接中的会话。
 - 支持在 Windows 桌面通过 Windows Terminal（`wt.exe`，失败时回退默认控制台）打开 `remote-control.exe shell <id>` 远程终端。
 
 ### 4. 本机设置与自建中转管理
-- 支持修改设备名（最长 40 字符）、界面语言（`auto` / `zh` / `en`）与常规开关：`public`（公网辅助）、`lan`（局域网发现）、`privacy-overlay`（隐私遮罩）；安装 Windows 后台服务后解锁 `boot`（开机自启）、`lock`（锁屏/登录界面支持）与 `awake`（保持唤醒）。
-- 支持通过中转码认领添加自建中转（`relay-claim`）、设为主中转/取消主中转、移除（支持撤回），以及在 Windows 侧进行原生或 PowerShell TCP 延迟探测。
+- 支持修改设备名（最长 40 字符）、界面语言（`auto` / `zh` / `en`）与常规开关：`public`（公网辅助）、`lan`（局域网发现）；安装 Windows 后台服务后解锁 `boot`（开机自启）、`lock`（锁屏/登录界面支持）与 `awake`（保持唤醒）。
+- 支持通过中转码认领添加自建中转（`relay-claim`）、设为主中转、移除（支持撤回），以及在 Windows 侧通过 PowerShell 进行 TCP 延迟探测。
 
 ### 5. 网络诊断与一键修复
-- 运行 `remote-control.exe doctor` 并将文本报告解析为结构化诊断卡片，覆盖校园网认证、DNS 劫持、代理 TUN/Fake-IP、NAT 类型、IPv6、Windows 防火墙、公用网络、自建/公网中转与 MTU。
+- 运行 `remote-control.exe doctor` 并将文本报告解析为结构化诊断卡片，覆盖校园网认证、NAT 类型、IPv6、Windows 防火墙、公用网络、自建/公网中转与 MTU。
 - 提供复制完整报告、复制 Clash 直连规则、打开网络适配器（`ncpa.cpl`）/ 系统网络设置（`ms-settings:network-status`）/ 路由器后台、切换配置，以及通过 UAC 提权执行 `fix-net`（`allow-firewall`、`set-private-network`、`enable-ipv6`）并自动复测。
 
 ### 6. Windows 后台服务与 AI Skill 集成
@@ -66,7 +70,7 @@
 
 1. **安装并启用**：在运行于 WSL 的控制台「插件 → 插件市场」安装「远程控制」，启用后重启控制台，从侧边栏打开「远程控制」页面。
 2. **安装或定位 `remote-control.exe`**：若 Windows 宿主机尚未安装，点击页面「安装」按钮自动下载、验签并安装至 `%LOCALAPPDATA%\Programs\remote-control`（或设置中指定的 `install_dir`）；若已有程序，可在「插件 → 设置」填写 `exe_path`。
-3. **配对与管理设备**：进入大厅「设备」页，点击「复制连接码」或二维码图标供手机或另一台电脑配对，或在输入框/页面中粘贴对端连接码添加设备；按需同意请求、记住设备、重命名或设为「我的电脑」。
+3. **配对与管理设备**：进入大厅「设备」页，点击「复制连接码」或在配对面板中展示二维码供手机或另一台电脑配对，或在输入框/页面中粘贴对端连接码添加设备；按需同意请求、记住设备、重命名或设为「我的电脑」。
 4. **发起控制与终端**：对在线桌面设备双击或点击「控制」在 Windows 桌面打开原生远程控制窗口，或在设备行「⋯」菜单中点击「终端」打开远程 PowerShell 窗口。
 5. **配置、诊断与服务**：切至「设置」页调整设备名与开关、添加并测速自建中转、运行「网络诊断」并一键修复网络问题、安装 Windows 后台服务以解锁 `boot` / `lock` / `awake`，或按需安装 AI Skill 与检查更新。
 
@@ -87,7 +91,7 @@
 |---|---|---|
 | `set-name` | 字符串，最长 `40` 字符 | 修改本机在大厅中显示的设备名称。 |
 | `set-language` | `auto` / `zh` / `en` | 切换 Remote Control 节点语言。 |
-| `public` / `lan` / `privacy-overlay` | 布尔开关 | 分别控制公网辅助、局域网发现与被控隐私遮罩。 |
+| `public` / `lan` | 布尔开关 | 分别控制公网辅助与局域网发现。 |
 | `boot` / `lock` / `awake` | 布尔开关（需安装后台服务） | 分别控制开机自启、锁屏/登录界面支持与保持唤醒。 |
 
 ## 输入、输出与接口
@@ -106,7 +110,7 @@
 | `GET /api/ext/remote_control/status?refresh=1` | 查询宿主机 Interop、`exe` 信息、后台服务状态、运行中节点快照、设备列表、更新检查结果与活动作业 |
 | `POST /api/ext/remote_control/check_update` | 拉取并验签上游 `latest.json`，比对当前版本 |
 | `POST /api/ext/remote_control/install` | 提交后台下载、验签、SHA-256 校验并安装 `remote-control.exe` 的作业 |
-| `POST /api/ext/remote_control/update` | 校验无活动会话/传输后提交 `remote-control.exe update -y` 更新作业 |
+| `POST /api/ext/remote_control/update` | 提交 `remote-control.exe update -y` 更新作业 |
 | `POST /api/ext/remote_control/service` | 提交 UAC 提权安装或卸载 Windows 后台服务的作业（`{action: "install" \| "uninstall"}`） |
 | `POST /api/ext/remote_control/launch` | 在 Windows 桌面打开或唤起原生 Remote Control 窗口 |
 | `POST /api/ext/remote_control/code` | 唤起大厅并签发 1 小时有效连接码 |
@@ -131,4 +135,14 @@
 - **控制对象与窗口形式限制**：远程桌面（`view`）与远程终端（`shell`）仅支持控制桌面端对端，无法控制手机/平板或在本机处于 `host_only` 模式时发起控制；远程控制界面在 Windows 宿主机桌面原生窗口中打开，而非嵌入网页画布。
 - **UAC 与后台服务前提**：后台服务安装/卸载及 `fix-net` 网络修复需要 Windows 宿主机桌面人工确认 UAC；`boot`、`lock`、`awake` 开关需先安装后台服务方可使用。
 - **更新与服务作业互斥**：更新作业或服务安装/卸载作业运行期间会阻塞其他修改操作与状态探测，避免干扰更新器暂存文件。
-- **版本说明**：源码 `plugin.yaml` 当前为 `1.3.6`，市场 `index.json` 当前收录的发布包为 `0.3.0`；如通过市场安装，请以实际安装版本提供的接口与界面为准。
+
+## 开发版本预告（未上架 1.3.6）
+
+以下能力仅存在于本地开发中的 `1.3.6` 源码，尚未发布至插件市场 `index.json`（当前市场版本为 `0.3.0`）：
+
+- **被控隐私遮罩开关（`privacy-overlay`）**：在常规开关中新增 `privacy-overlay`（`0.3.0` 的 `SWITCHES` 仅包含 `public`、`lan`、`boot`、`lock`、`awake`）。
+- **弹窗 `uqr` SVG 二维码与自动关闭**：新增 `PairCode.vue` 弹窗组件渲染 `uqr` SVG 二维码，并在连接码被使用或过期后自动关闭（`0.3.0` 仅在 `PairPanel.vue` 面板内渲染二维码）。
+- **实时媒体路由与延迟展示**：远程桌面会话接口返回 `route`（`direct` / `relay` / `public`）与实时延迟（`0.3.0` 不返回 `route`）。
+- **自建中转控制与原生测速**：`POST /api/ext/remote_control/node` 新增 `relay-no-primary`（取消主中转）与 `relay-probe`（原生延迟探测）。
+- **活动会话与文件传输更新保护**：执行 `POST /api/ext/remote_control/update` 前自动校验当前无活动控制会话与文件传输。
+- **网络诊断扩展**：`doctor` 诊断卡片新增 DNS 劫持与代理 TUN / Fake-IP 检测项。

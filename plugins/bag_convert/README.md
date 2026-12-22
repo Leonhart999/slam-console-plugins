@@ -26,6 +26,10 @@
 - 剔除不需要的图像等大体积话题，只保留 LiDAR、IMU 等建图所需话题。
 - 将 `livox_ros_driver/msg/CustomMsg` 或 `livox_ros_driver2/msg/CustomMsg` 转为标准 `sensor_msgs/msg/PointCloud2`（含逐点时间与线号），使控制台 SLAM 适配器可直接读取。
 
+## 界面预览
+
+![数据包转换插件界面](../../docs/images/plugin_bag_convert.png)
+
 ## 核心功能
 
 - **自动发现 ROS1 `.bag` 文件**：汇总控制台上传目录及其父目录、`GET /api/playback/bags` 返回的数据包根目录，以及插件设置 `search_dirs` 中配置的额外目录（支持 `~` 展开）；递归搜索最多 4 层子目录，自动跳过隐藏目录、隐藏文件及包含 `metadata.yaml` 的 ROS2 数据包目录。
@@ -59,7 +63,7 @@
 | 参数名 | 类型 | 默认值 | 范围 / 约束 | 说明 |
 | --- | --- | --- | --- | --- |
 | `search_dirs` | `text` | 空 | 最大长度 4000 | 额外查找 `.bag` 的目录路径，每行一个，支持 `~` 展开 |
-| `storage` | `enum` | `sqlite3` | `sqlite3` \| `mcap` | 默认 ROS2 数据包存储格式 |
+| `storage` | `select` | `sqlite3` | `sqlite3` \| `mcap` | 默认 ROS2 数据包存储格式 |
 
 ### 转换表单参数（`POST /api/ext/bag_convert/convert`）
 

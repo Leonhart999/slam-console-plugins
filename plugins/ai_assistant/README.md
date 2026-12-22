@@ -25,6 +25,13 @@
 - 在明确授权下通过对话发起或取消建图/导航批量实验，或触发/重算运行评估。
 - 统一管理多个 OpenAI 兼容或 Anthropic 模型服务配置档，或通过内置 `CLIProxyAPI` 使用订阅账号 OAuth 登录，并在控制台内统计 token 用量与估算费用。
 
+## 界面预览
+
+<p>
+  <img src="../../docs/images/plugin_ai_assistant.png" width="36%" alt="AI 助手浮动液态玻璃聊天面板">
+  <img src="../../docs/images/plugin_ai_assistant_providers.png" width="62%" alt="AI 模型服务配置页面">
+</p>
+
 ## 核心功能
 
 ### 页头浮动聊天面板（`Assistant.vue`）
@@ -158,7 +165,7 @@
 | `cornerRadius` | `24` | `8`–`40 px` | 面板圆角半径 |
 | `animations` | `true` | boolean | 是否启用面板过渡动画 |
 | 窗口玻璃参数 | 浅色/深色独立保存 | `whitePoint` `4`–`255`、`blackPoint` `0`–`251`、`backdropBlur` `0`–`20 px`、`backdropSaturation` `50`–`250%`、`rimLight` `0`–`100%`、`edgeHighlight` `0`–`100%`、`textTone` `auto`/`light`/`dark`、`textHalo` `0`–`100%`、`secondaryTextOpacity` `30`–`100%` | 玻璃背景与文字可读性调优 |
-| 液态玻璃参数 | `liquidEnabled`: `true`、`displacementScale`: `70`、`elasticity`: `0.15`、`frost`: `0.25`、`liquidSaturation`: `140%`、`liquidShade`: `0%` | `liquidMode` `standard`/`polar`/`prominent`/`shader`、`displacementScale` `0`–`150`、`elasticity` `0`–`0.5`、`frost` `0`–`1`、`liquidSaturation` `50`–`250%`、`liquidShade` `0`–`50%` | 液态折射与磨砂效果调优 |
+| 液态玻璃参数 | `liquidEnabled`: `true`、`displacementScale`: `70`、`elasticity`: `0.15`、`frost`: `0.25`、`liquidSaturation`: `140%`、`liquidShade`: `0%`、`aberrationIntensity`: `2` | `liquidMode` `standard`/`polar`/`prominent`/`shader`、`displacementScale` `0`–`150`、`elasticity` `0`–`0.5`、`frost` `0`–`1`、`liquidSaturation` `50`–`250%`、`liquidShade` `0`–`50%`、`aberrationIntensity` `0`–`10`（当前界面锁定为禁用状态） | 液态折射与磨砂效果调优 |
 
 ## 输入、输出与接口
 

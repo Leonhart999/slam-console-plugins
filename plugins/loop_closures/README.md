@@ -24,7 +24,7 @@
 
 ## 实测效果
 
-[../../docs/images/plugin_loop_closures.png]
+![回环检查实测效果](../../docs/images/plugin_loop_closures.png)
 
 ## 核心功能
 

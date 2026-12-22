@@ -28,7 +28,7 @@
 
 ## 实测效果
 
-[../../docs/images/plugin_map_eval.png]
+![地图质量评估实测效果](../../docs/images/plugin_map_eval.png)
 
 ## 核心功能
 
@@ -130,6 +130,9 @@
 | `DELETE /api/ext/map_eval/references/{name}` | 删除指定已上传参考点云（被活跃任务使用时返回 `409`） |
 | `POST /api/ext/map_eval/run` | 提交地图评估任务，请求体 `{estimate, reference: {kind: "map"\|"file", name}, params}` |
 | `GET /api/ext/map_eval/jobs` | 通用任务列表路由（控制台插件框架提供） |
+| `GET /api/ext/map_eval/jobs/{id}` | 查询单个任务状态与结果（控制台插件框架提供） |
+| `POST /api/ext/map_eval/jobs/{id}/cancel` | 取消运行中的任务（控制台插件框架提供） |
+| `GET /api/ext/map_eval/jobs/{id}/log` | 查看任务运行日志（控制台插件框架提供） |
 | `GET /api/ext/map_eval/jobs/{id}/files/{filename}` | 下载任务目录内的 `result.json`、`error_top.png` 或 `aligned.pcd`（控制台插件框架提供） |
 
 ## 局限与注意事项

@@ -26,7 +26,7 @@
 
 ## 实测效果
 
-[../../docs/images/plugin_map_merge.png]
+![地图拼接配准实测效果](../../docs/images/plugin_map_merge.png)
 
 ## 核心功能
 

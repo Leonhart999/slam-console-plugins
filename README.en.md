@@ -14,8 +14,10 @@
 
 This repository hosts [`index.json`](index.json) (read by the console's **Plugins → Plugin market** tab), per-plugin documentation, and index validation tools. The catalog lists two kinds of entries:
 
-- **Bundled + Market**: 5 plugins shipped with the console repository and mirrored here as `bundled-<id>-v<version>` release assets so every plugin appears in one catalog and can be updated independently without reinstalling the console.
-- **Market**: External plugins maintained in their own repositories and distributed via `console-<id>-v<version>` release assets.
+- **Bundled + Market**: In console v0.7.0, only `ai_assistant` (alongside the unlisted `hello_console` example) is in `BUNDLED_PLUGIN_IDS` and bundled with the console; `ai_assistant` is also published here as a `bundled-ai_assistant-v<version>` release asset so it can be updated independently without reinstalling the console.
+- **Market**: Plugins installed from the plugin market, covering both the 4 plugins whose source lives in `slam-autonav-console/robot_console/plugins/` and are packaged as `bundled-<id>-v<version>` releases in this repository (`bag_convert`, `dynamic_removal`, `eye_care_ui`, `ground_seg`), and external plugins maintained in their own repositories and distributed via `console-<id>-v<version>` release assets.
+
+![Console Plugin Market UI](docs/images/plugins_market.png)
 
 ## Plugin Directory
 
@@ -31,10 +33,10 @@ This repository hosts [`index.json`](index.json) (read by the console's **Plugin
 | Plugin | Version | Distribution | Upstream / License | Summary | Docs |
 |---|---|---|---|---|---|
 | `ai_assistant` AI assistant | `0.6.0` | Bundled + Market | Original / MIT (optional embedded CLIProxyAPI v8.1.2) | Floating header chat drawer backed by OpenAI/Anthropic endpoints or embedded CPA OAuth accounts, with 14 read-only tools, 4 controlled run tools, searchable history, and usage stats. | [Details](plugins/ai_assistant/README.md) |
-| `bag_convert` Bag converter | `0.1.0` | Bundled + Market | [ternaris/rosbags](https://gitlab.com/ternaris/rosbags) (Apache-2.0) / MIT | Converts ROS1 `.bag` files (including Livox `CustomMsg`) into ROS2 sqlite3 or MCAP bags ready for the Playback page. | [Details](plugins/bag_convert/README.md) |
-| `dynamic_removal` Dynamic object removal | `0.1.0` | Bundled + Market | [KTH-RPL/dufomap](https://github.com/KTH-RPL/dufomap) (BSD-3) / MIT | Uses DUFOMap with saved raw scans to remove moving-object ghost points and saves a cleaned derived map version. | [Details](plugins/dynamic_removal/README.md) |
-| `eye_care_ui` Eye-care anti-blue-light UI | `0.1.0` | Bundled + Market | Original / MIT | Adds a warm amber low-blue-light UI theme and optional full-screen optical filter with 5 warmth presets, filter strength, and soft-contrast controls. | [Details](plugins/eye_care_ui/README.md) |
-| `ground_seg` Ground segmentation | `0.1.0` | Bundled + Market | [url-kaist/patchwork-plusplus](https://github.com/url-kaist/patchwork-plusplus) (BSD-2) / MIT | Segments ground and non-ground points with Patchwork++ and rebuilds the 2D occupancy grid from height above local ground for ramps and uneven floors. | [Details](plugins/ground_seg/README.md) |
+| `bag_convert` Bag converter | `0.1.0` | Market | [ternaris/rosbags](https://gitlab.com/ternaris/rosbags) (Apache-2.0) / MIT | Converts ROS1 `.bag` files (including Livox `CustomMsg`) into ROS2 sqlite3 or MCAP bags ready for the Playback page. | [Details](plugins/bag_convert/README.md) |
+| `dynamic_removal` Dynamic object removal | `0.1.0` | Market | [KTH-RPL/dufomap](https://github.com/KTH-RPL/dufomap) (BSD-3) / MIT | Uses DUFOMap with saved raw scans to remove moving-object ghost points and saves a cleaned derived map version. | [Details](plugins/dynamic_removal/README.md) |
+| `eye_care_ui` Eye-care anti-blue-light UI | `0.1.0` | Market | Original / MIT | Adds a warm amber low-blue-light UI theme and optional full-screen optical filter with 5 warmth presets, filter strength, and soft-contrast controls. | [Details](plugins/eye_care_ui/README.md) |
+| `ground_seg` Ground segmentation | `0.1.0` | Market | [url-kaist/patchwork-plusplus](https://github.com/url-kaist/patchwork-plusplus) (BSD-2) / MIT | Segments ground and non-ground points with Patchwork++ and rebuilds the 2D occupancy grid from height above local ground for ramps and uneven floors. | [Details](plugins/ground_seg/README.md) |
 | `loop_closures` Loop closure check | `0.1.0` | Market | [PRBonn/MapClosures](https://github.com/PRBonn/MapClosures) (MIT) / MIT | Detects revisited places in maps with raw scans (with optional KISS-ICP refinement) to quantify planar, height, and heading odometry drift without ground truth. | [Details](plugins/loop_closures/README.md) |
 | `map_eval` Map quality evaluation | `0.1.0` | Market | [koide3/small_gicp](https://github.com/koide3/small_gicp) (MIT) / MIT | Registers an estimated map onto a reference cloud with small_gicp and computes accuracy, completeness, precision, F-score, Chamfer distance, and an error top view. | [Details](plugins/map_eval/README.md) |
 | `map_merge` Map alignment & merge | `0.1.0` | Market | [MIT-SPARK/KISS-Matcher](https://github.com/MIT-SPARK/KISS-Matcher) (MIT) / MIT | Globally aligns two 3D maps from different sessions without an initial guess via KISS-Matcher and small_gicp, previews overlap, and saves a voxel-merged derived map. | [Details](plugins/map_merge/README.md) |
@@ -111,12 +113,20 @@ slam-console-plugins/
 
 ## Adding or Updating a Plugin
 
-1. **Package in the plugin repository**: Build the frontend bundle (`ui/plugin.js` and `ui/plugin.css`), then run:
-   ```bash
-   python3 robot_console_plugin/package.py <id>
-   ```
-   This produces a reproducible `dist/<id>-<version>.zip` and `dist/<id>-<version>.entry.json`.
-2. **Create a GitHub Release**: Publish a release tagged `console-<id>-v<version>` in the plugin's repository with `dist/<id>-<version>.zip` attached.
+1. **Package the plugin**: Build the frontend bundle (`ui/plugin.js` and `ui/plugin.css`), then run the packaging script for the plugin's repository layout:
+   - **External plugin repositories**:
+     ```bash
+     python3 robot_console_plugin/package.py <id>
+     ```
+     Produces a reproducible `dist/<id>-<version>.zip` and `dist/<id>-<version>.entry.json`.
+   - **In-console-repo plugins** (`slam-autonav-console/robot_console/plugins/`): From `robot_console/`, run:
+     ```bash
+     python3 tools/package_shipped_plugins.py [id ...]
+     ```
+     Produces `dist/shipped_plugins/<id>-<version>.zip` and `.entry.json` (using the default `bundled-` tag prefix).
+2. **Create a GitHub Release**:
+   - External plugin repositories: Publish a release tagged `console-<id>-v<version>` in the plugin's repository with `dist/<id>-<version>.zip` attached.
+   - In-console-repo plugins: Publish a release tagged `bundled-<id>-v<version>` in `slam-console-plugins` with `<id>-<version>.zip` attached.
 3. **Update the market index**: In this repository, validate and upsert the entry, then commit and push `index.json`:
    ```bash
    python3 tools/add_entry.py path/to/<id>-<version>.entry.json --check-url
