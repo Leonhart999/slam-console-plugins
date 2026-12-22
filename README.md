@@ -50,7 +50,7 @@
 3. **安装独立 Python 依赖**：包含第三方算法包的插件（如 `bag_convert`、`dynamic_removal`、`ground_seg`、`loop_closures`、`map_eval`、`map_merge`）会在插件页顶部提示创建独立 Python 虚拟环境（`PythonGate`），点击安装即可将 `requirements` 隔离安装到该插件专属 venv，不污染控制台与 ROS 2 环境。
 4. **独立更新**：市场出现新版本时，可直接在 **插件 → 插件市场** 覆盖更新，重启控制台后生效；内置插件也可以通过市场单独升级而无需重装控制台本体。
 
-## 友链 / 相关仓库
+## 相关仓库
 
 - **[SLAM and AutoNav Console（控制台本体仓库）](https://github.com/Leonhart999/slam-autonav-console)**：基于 ROS 2 Humble 与 Gazebo Fortress 的激光雷达 SLAM 建图、Nav2 导航与 `evo` 轨迹评估 Web 控制台。
 - **[控制台在线只读预览](https://leonhart999.github.io/slam-autonav-console/console/)**：无需本地 ROS 2 后端，直接在浏览器中体验控制台页面、已保存地图、评估图表与插件市场目录。
